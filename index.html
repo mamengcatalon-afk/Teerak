@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Appreciation Surprise ❤️</title>
+
+<style>
+:root {
+    --primary:#ff0033;
+    --secondary:#ff4d6d;
+    --light:#ffccd5;
+    --dark:#660000;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Georgia', serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    background:linear-gradient(135deg,#ffccd5,#ff4d6d,#ffc2d1,#ff758f);
+    background-size:400% 400%;
+    animation:bgMove 12s ease infinite;
+    color:var(--dark);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.page{
+    position:absolute;
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:20px;
+    opacity:0;
+    transform:scale(0.95);
+    transition:all 0.8s ease;
+}
+.page.active{
+    opacity:1;
+    transform:scale(1);
+    z-index:2;
+}
+
+.heart{
+    position:absolute;
+    bottom:-20px;
+    font-size:20px;
+    color:rgba(255,255,255,0.6);
+    animation:float 7s linear infinite;
+}
+@keyframes float{
+    0%{transform:translateY(0) rotate(0deg) scale(1); opacity:1;}
+    100%{transform:translateY(-900px) rotate(360deg) scale(1.5); opacity:0;}
+}
+
+input{
+    padding:10px;
+    border-radius:20px;
+    border:1px solid #ccc;
+    text-align:center;
+    font-size:18px;
+    margin-top:10px;
+    width:180px;
+}
+
+button{
+    background:var(--primary);
+    color:white;
+    border:none;
+    padding:10px 25px;
+    border-radius:25px;
+    cursor:pointer;
+    margin-top:15px;
+    transition:0.3s;
+}
+button:hover{
+    background:#b30000;
+    transform:scale(1.05);
+}
+
+.password-box, .quotes-box, .content-box, .letter{
+    background:rgba(255,255,255,0.95);
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.2);
+    max-width:650px;
+    text-align:center;
+}
+
+.choice-box{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:20px;
+    margin-top:20px;
+}
+
+.choice{
+    background:rgba(255,255,255,0.9);
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    cursor:pointer;
+    transition:0.3s;
+}
+.choice:hover{
+    transform:scale(1.05);
+    background:var(--secondary);
+    color:white;
+}
+
+/* Small square images */
+.content-box img{
+    width:120px;
+    height:120px;
+    object-fit:cover;
+    border-radius:10px;
+    transition:0.3s;
+}
+.content-box img:hover{
+    transform:scale(1.05);
+}
+
+/* Memories grid layout */
+#memories .content-box {
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:15px;
+    justify-items:center;
+    align-items:center;
+}
+
+/* Memories title centered above grid */
+#memories h1{
+    margin-bottom:20px;
+    text-align:center;
+}
+
+/* Responsive: 1 column on small screens */
+@media screen and (max-width:500px){
+    #memories .content-box{
+        grid-template-columns:1fr;
+    }
+}
+
+.letter p{
+    white-space:pre-wrap;
+    text-align:left;
+    line-height:1.6;
+    font-size:18px;
+    color:#660000;
+    border-left:3px solid #ff0033;
+    padding-left:15px;
+    margin-top:20px;
+    letter-spacing:0.5px;
+}
+
+.music-btn{
+    position:fixed;
+    top:20px;
+    right:20px;
+    background:var(--primary);
+    border-radius:50%;
+    width:50px;
+    height:50px;
+    color:white;
+    font-size:20px;
+    border:none;
+    cursor:pointer;
+}
+
+h1{
+    color:#990000;
+    font-style:italic;
+    margin-bottom:15px;
+}
+
+/* Back to Welcome button */
+.back-btn{
+    background:var(--secondary);
+    color:white;
+    border:none;
+    padding:8px 20px;
+    border-radius:20px;
+    cursor:pointer;
+    margin-top:15px;
+    transition:0.3s;
+}
+.back-btn:hover{
+    background:#b30000;
+    transform:scale(1.05);
+}
+</style>
+</head>
+<body>
+
+<button class="music-btn" onclick="toggleMusic()">🎵</button>
+
+<!-- Updated audio with your music file name -->
+<audio id="bgMusic" loop>
+    <source src="assets/audio/love.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+for(let i=0;i<30;i++){
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(4+Math.random()*5)+"s";
+    heart.style.fontSize=(15+Math.random()*20)+"px";
+    heart.style.animationDelay=Math.random()*5+"s";
+    document.body.appendChild(heart);
+}
+</script>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+    <div class="password-box">
+        <h1>For Jasmine Poquiz Bautista ❤️</h1>
+        <p>Enter the special code:</p>
+        <input type="password" id="passwordInput" placeholder="Code">
+        <br>
+        <button onclick="checkPassword()">Unlock</button>
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+    <div class="quotes-box">
+        <h1>Welcome ❤️</h1>
+        <p>
+As a person, you’ve been carrying more than people realize.  
+You keep going even when things get heavy, even when no one notices.  
+And that alone says so much about who you are.  
+
+This is just a small reminder that you matter,  
+and everything you do is worth appreciating. 💖
+        </p>
+        <button onclick="showPage(3)">Next →</button>
+    </div>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+    <h1>Pick a Message 💝</h1>
+    <div class="choice-box">
+        <div class="choice" onclick="showContent('flowers')">Gratitude 🌹</div>
+        <div class="choice" onclick="showContent('firstmeet')">Special Moment 💫</div>
+        <div class="choice" onclick="showContent('memories')">Memories 🖼️</div>
+        <div class="choice" onclick="showContent('letter')">Appreciation Letter 💌</div>
+    </div>
+    <button class="back-btn" onclick="showPage(2)">← Back to Welcome</button>
+</div>
+
+<!-- FLOWERS -->
+<div id="flowers" class="page">
+    <div class="content-box">
+        <h1>Gratitude 🌹</h1>
+        <img src="assets/images/flowers.jpg">
+        <p>This is a simple reminder of how much you are appreciated every day. 💖</p>
+        <button onclick="showPage(3)">Back</button>
+    </div>
+</div>
+
+<!-- SPECIAL MOMENT -->
+<div id="firstmeet" class="page">
+    <div class="content-box">
+        <h1>Special Moment 💫</h1>
+        <img src="assets/images/firstmeet1.jpg">
+        <p>
+That moment is forever special, a reminder of how lucky I am to have you. 💖
+        </p>
+        <img src="assets/images/firstmeet2.jpg">
+        <p>
+Every shared memory adds something unforgettable. 🥰
+        </p>
+        <button onclick="showPage(3)">Back</button>
+    </div>
+</div>
+
+<!-- MEMORIES -->
+<div id="memories" class="page">
+    <h1>Memories 🖼️</h1>
+    <div class="content-box">
+        <img src="assets/images/mem1.jpg">
+        <img src="assets/images/mem2.jpg">
+        <img src="assets/images/mem3.jpg">
+        <img src="assets/images/mem4.jpg">
+    </div>
+    <p>These are moments worth remembering, moments that make my heart smile 🥰</p>
+    <button onclick="showPage(3)">Back</button>
+</div>
+
+<!-- LETTER -->
+<div id="letter" class="page">
+    <div class="letter">
+        <h1>Appreciation ❤️</h1>
+        <p>
+Teerak,  
+
+I want to take a moment to truly honor you.  
+For your endless kindness, the energy you pour into everything, and the light you bring to those around you.  
+
+You may not always notice it, but the way you persevere, the way you inspire quietly, the way you face challenges head-on—  
+all of it leaves a mark.  
+
+Padayon, my future LPT. 🌸  
+Your courage, your warmth, your resilience—they are rare and precious.  
+
+Never doubt your worth. Never forget the beauty you carry inside.  
+Thank you for simply being you.Chan rak khun,Teerak. ❤️
+        </p>
+        <button onclick="showPage(3)">Back</button>
+    </div>
+</div>
+
+<script>
+function showPage(id){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    if(typeof id==='number'){
+        document.getElementById('page'+id).classList.add('active');
+    } else {
+        document.getElementById(id).classList.add('active');
+    }
+}
+
+function checkPassword(){
+    const passwordInput = document.getElementById("passwordInput");
+    if(passwordInput.value === "0215"){
+        showPage(2);
+        document.getElementById("bgMusic").play();
+    } else {
+        alert("Incorrect code 💔. Try again!");
+        passwordInput.value = ""; // clear wrong password
+        passwordInput.focus();
+    }
+}
+
+function showContent(id){
+    showPage(id);
+}
+
+const music=document.getElementById("bgMusic");
+function toggleMusic(){
+    if(music.paused){
+        music.play();
+    }else{
+        music.pause();
+    }
+}
+</script>
+
+</body>
+</html>
